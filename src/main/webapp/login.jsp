@@ -55,6 +55,25 @@
             background: rgba(254, 202, 202, 0.5);
             border: 1px solid rgba(239, 68, 68, 0.35);
         }
+        .success {
+            margin-top: 10px;
+            border-radius: 12px;
+            padding: 10px 12px;
+            color: #166534;
+            background: rgba(187, 247, 208, 0.5);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+        }
+        .register-link {
+            margin-top: 12px;
+            text-align: center;
+        }
+        .register-link a {
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+        .register-link a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -68,6 +87,16 @@
         <input type="password" name="password" required />
         <button type="submit">进入匿名墙</button>
     </form>
+    <div class="register-link">
+        还没有账号？<a href="<%= request.getContextPath() %>/register">去注册</a>
+    </div>
+    <%
+        if ("1".equals(request.getParameter("registered"))) {
+    %>
+    <div class="success">注册成功，请登录。</div>
+    <%
+        }
+    %>
     <%
         Object error = request.getAttribute("error");
         if (error != null) {
